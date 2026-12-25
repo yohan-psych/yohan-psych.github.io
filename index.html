@@ -150,7 +150,9 @@ nav.toc a:hover{color:var(--accent)}
 }
 
 .contactblock{border-top:1px solid var(--rule);padding-top:18px;font-size:13px;color:var(--muted)}
-.contactblock a{font-family:var(--mono);font-size:12.5px;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+.contactblock .cblabel{margin:0 0 8px}
+.contactblock ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.contactblock a{font-family:var(--mono);font-size:12px;letter-spacing:-.01em;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft);word-break:break-all}
 .contactblock a:hover{border-bottom-color:var(--accent)}
 
 /* ---------- main ---------- */
@@ -377,8 +379,12 @@ footer{
     </nav>
 
     <div class="contactblock">
-      <span lang="ko">연락</span><span lang="en">Contact</span><br>
-      <a href="mailto:yohankim@korea.ac.kr">yohankim@korea.ac.kr</a>
+      <p class="cblabel"><span lang="en">Contact</span><span lang="ko">연락</span></p>
+      <ul>
+        <li><a href="mailto:yohankim@korea.ac.kr">yohankim@korea.ac.kr</a></li>
+        <li><a href="https://orcid.org/0000-0002-0946-2055" target="_blank" rel="noopener">ORCID 0000-0002-0946-2055</a></li>
+        <li><a href="https://scholar.google.com/citations?user=iszGjD8AAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+      </ul>
     </div>
   </aside>
 
