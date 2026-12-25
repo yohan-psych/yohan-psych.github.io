@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohan Kim</title>
+<meta name="description" content="Yohan Kim, Ph.D. Candidate in Clinical Psychology. Autism spectrum disorder research at Seoul National University Bundang Hospital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Nanum+Myeongjo:wght@400;700&display=swap">
+
+<style>
+:root{
+  --paper:#F6F7F5;
+  --surface:#FFFFFF;
+  --ink:#16201D;
+  --ink-soft:#3D4A45;
+  --muted:#6E7A75;
+  --rule:#DCE1DD;
+  --rule-soft:#E9ECE8;
+  --accent:#2E5E52;
+  --accent-soft:#E2ECE7;
+  --clay:#9C5B3F;
+  --shadow:0 1px 2px rgba(22,32,29,.05);
+
+  --display:"Newsreader","Nanum Myeongjo",Georgia,serif;
+  --body:"IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#111614;
+    --surface:#191F1C;
+    --ink:#E7EBE8;
+    --ink-soft:#BFC8C4;
+    --muted:#8C9793;
+    --rule:#2A322E;
+    --rule-soft:#232A27;
+    --accent:#84B7A6;
+    --accent-soft:#1E2A26;
+    --clay:#C78A6E;
+    --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#111614;
+  --surface:#191F1C;
+  --ink:#E7EBE8;
+  --ink-soft:#BFC8C4;
+  --muted:#8C9793;
+  --rule:#2A322E;
+  --rule-soft:#232A27;
+  --accent:#84B7A6;
+  --accent-soft:#1E2A26;
+  --clay:#C78A6E;
+  --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-weight:400;
+  font-size:15px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+
+:root:not([data-lang]) [lang="ko"]{display:none}
+:root[data-lang="en"] [lang="ko"]{display:none}
+:root[data-lang="ko"] [lang="en"]{display:none}
+
+/* ---------- shell ---------- */
+.shell{
+  max-width:1120px;
+  margin:0 auto;
+  padding:0 28px 96px;
+  display:grid;
+  grid-template-columns:270px 1fr;
+  gap:64px;
+  align-items:start;
+}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;gap:0;padding:0 20px 72px}
+}
+
+/* ---------- rail ---------- */
+.rail{
+  position:sticky;
+  top:0;
+  padding:56px 0 40px;
+  display:flex;
+  flex-direction:column;
+  gap:26px;
+}
+@media (max-width:900px){.rail{position:static;padding:36px 0 8px}}
+
+.namecard h1{
+  font-family:var(--display);
+  font-weight:500;
+  font-size:38px;
+  line-height:1.1;
+  letter-spacing:-.015em;
+  margin:0;
+  text-wrap:balance;
+}
+.namecard .role{
+  margin:10px 0 0;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--ink-soft);
+}
+.namecard .affil{
+  margin:4px 0 0;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.langswitch{display:flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden;width:max-content}
+.langswitch button{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.1em;
+  padding:6px 13px;
+  background:transparent;
+  color:var(--muted);
+  border:0;
+  cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.langswitch button + button{border-left:1px solid var(--rule)}
+.langswitch button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+
+nav.toc{border-top:1px solid var(--rule);padding-top:18px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav.toc a{
+  display:block;
+  text-decoration:none;
+  font-size:13px;
+  color:var(--muted);
+  padding:3px 0;
+  transition:color .15s;
+}
+nav.toc a:hover{color:var(--accent)}
+@media (max-width:900px){
+  nav.toc{display:none}
+}
+
+.contactblock{border-top:1px solid var(--rule);padding-top:18px;font-size:13px;color:var(--muted)}
+.contactblock a{font-family:var(--mono);font-size:12.5px;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+.contactblock a:hover{border-bottom-color:var(--accent)}
+
+/* ---------- main ---------- */
+main{padding:56px 0 0;min-width:0}
+@media (max-width:900px){main{padding:28px 0 0}}
+
+section{padding:0 0 46px}
+section + section{border-top:1px solid var(--rule-soft);padding-top:38px}
+
+h2{
+  font-family:var(--mono);
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:0 0 22px;
+}
+
+.lede{
+  font-family:var(--display);
+  font-size:20px;
+  line-height:1.6;
+  font-weight:400;
+  color:var(--ink);
+  margin:0 0 18px;
+  max-width:60ch;
+  text-wrap:pretty;
+}
+.prose p{margin:0 0 14px;max-width:65ch;color:var(--ink-soft)}
+.prose p:last-child{margin-bottom:0}
+
+/* year-anchored rows */
+.rows{display:flex;flex-direction:column}
+.row{
+  display:grid;
+  grid-template-columns:96px 1fr;
+  gap:20px;
+  padding:14px 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+.row:last-child{border-bottom:0}
+.row .when{
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.02em;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  padding-top:3px;
+}
+.row .what{min-width:0}
+.row .title{margin:0;font-size:15px;font-weight:500;color:var(--ink);line-height:1.45}
+.row .sub{margin:2px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+@media (max-width:560px){
+  .row{grid-template-columns:1fr;gap:2px}
+  .row .when{padding-top:0}
+}
+
+.current{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--accent);
+  background:var(--accent-soft);
+  padding:2px 6px;
+  border-radius:2px;
+  margin-left:7px;
+  vertical-align:2px;
+}
+
+/* certification */
+.cert{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  gap:8px 16px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--clay);
+  padding:16px 18px;
+  box-shadow:var(--shadow);
+}
+.cert .cname{font-size:15px;font-weight:500}
+.cert .cid{font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cert .cdesc{flex-basis:100%;font-size:13.5px;color:var(--muted);margin:0}
+
+/* training */
+.training{display:flex;flex-direction:column}
+.tr{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:16px;
+  align-items:baseline;
+  padding:11px 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+.tr:last-child{border-bottom:0}
+.tr .tname{font-size:14.5px;color:var(--ink)}
+.tr .torg{font-size:12.5px;color:var(--muted);text-align:right}
+@media (max-width:560px){
+  .tr{grid-template-columns:1fr;gap:1px}
+  .tr .torg{text-align:left}
+}
+.note{
+  margin:18px 0 26px;
+  font-size:13.5px;
+  color:var(--ink-soft);
+  border-left:2px solid var(--accent);
+  padding:2px 0 2px 14px;
+  max-width:62ch;
+}
+
+/* publications */
+.pubs{display:flex;flex-direction:column}
+.pub{
+  display:grid;
+  grid-template-columns:96px 1fr;
+  gap:20px;
+  padding:18px 0;
+  border-bottom:1px solid var(--rule-soft);
+}
+.pub:last-child{border-bottom:0}
+.pub .when{font-family:var(--mono);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:4px}
+.pub .ptitle{
+  font-family:var(--display);
+  font-size:17px;
+  line-height:1.4;
+  font-weight:500;
+  margin:0 0 5px;
+  text-wrap:pretty;
+}
+.pub .authors{margin:0 0 5px;font-size:13px;color:var(--ink-soft);line-height:1.55}
+.pub .authors .me{color:var(--ink);font-weight:600}
+.pub .venue{margin:0;font-size:13px;color:var(--muted);font-style:italic}
+.pub .doi{
+  display:inline-block;
+  margin-top:7px;
+  font-family:var(--mono);
+  font-size:11.5px;
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid var(--accent-soft);
+  word-break:break-all;
+}
+.pub .doi:hover{border-bottom-color:var(--accent)}
+.status{
+  display:inline-block;
+  font-family:var(--mono);
+  font-size:9.5px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--clay);
+  border:1px solid var(--clay);
+  padding:1px 6px;
+  border-radius:2px;
+  margin-top:7px;
+}
+@media (max-width:560px){
+  .pub{grid-template-columns:1fr;gap:6px}
+  .pub .when{padding-top:0}
+}
+
+a:focus-visible,button:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+footer{
+  max-width:1120px;
+  margin:0 auto;
+  padding:22px 28px 40px;
+  border-top:1px solid var(--rule-soft);
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.04em;
+  color:var(--muted);
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 20px;
+  justify-content:space-between;
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <aside class="rail">
+    <div class="namecard">
+      <h1><span lang="en">Yohan Kim</span><span lang="ko">김요한</span></h1>
+      <p class="role">
+        <span lang="en">Ph.D. Candidate in Clinical Psychology · Qualified Behavior Analyst</span>
+        <span lang="ko">임상심리학 박사수료 · 행동분석전문가(QBA)</span>
+      </p>
+      <p class="affil">
+        <span lang="en">Research Psychologist, Child &amp; Adolescent Psychiatry Clinic,<br>Seoul National University Bundang Hospital</span>
+        <span lang="ko">분당서울대학교병원 소아청소년정신건강의학과 연구심리사</span>
+      </p>
+    </div>
+
+    <div class="langswitch" role="group" aria-label="Language">
+      <button type="button" data-setlang="en" aria-pressed="true">ENGLISH</button>
+      <button type="button" data-setlang="ko" aria-pressed="false">한국어</button>
+    </div>
+
+    <nav class="toc" aria-label="Sections">
+      <ol>
+        <li><a href="#about"><span lang="en">About</span><span lang="ko">소개</span></a></li>
+        <li><a href="#education"><span lang="en">Education</span><span lang="ko">학력</span></a></li>
+        <li><a href="#experience"><span lang="en">Appointments</span><span lang="ko">주요 경력</span></a></li>
+        <li><a href="#publications"><span lang="en">Publications</span><span lang="ko">논문</span></a></li>
+        <li><a href="#posters"><span lang="en">Presentations</span><span lang="ko">학회 발표</span></a></li>
+        <li><a href="#projects"><span lang="en">Research Projects</span><span lang="ko">연구 참여</span></a></li>
+        <li><a href="#certification"><span lang="en">Certification</span><span lang="ko">자격</span></a></li>
+        <li><a href="#training"><span lang="en">Assessment Training</span><span lang="ko">진단·평가 훈련</span></a></li>
+      </ol>
+    </nav>
+
+    <div class="contactblock">
+      <span lang="ko">연락</span><span lang="en">Contact</span><br>
+      <a href="mailto:yohankim@korea.ac.kr">yohankim@korea.ac.kr</a>
+    </div>
+  </aside>
+
+  <main>
+
+    <section id="about">
+      <h2><span lang="en">About</span><span lang="ko">소개</span></h2>
+      <p class="lede">
+        <span lang="en">Research interests focus on Autism Spectrum Disorder (ASD), with an emphasis on atypical sensory processing, caregiver mental health, executive function interventions for children, and social cognition.</span>
+        <span lang="ko">자폐스펙트럼장애(ASD)를 중심으로 비전형적 감각처리, 양육자 정신건강, 아동 대상 실행기능 중재, 사회인지를 연구합니다.</span>
+      </p>
+      <div class="prose">
+        <p lang="en">
+          Yohan Kim received his B.Sc. in Psychology from Université Paris VII, France, and his M.A. in Counseling Psychology from Korea University, Seoul, South Korea, in 2021. He is currently a Ph.D. candidate in Clinical Psychology at Korea University. He is a research psychologist at the Child and Adolescent Psychiatry Clinic, Seoul National University Bundang Hospital. His clinical and research background includes work at Hôpital Robert-Ballanger (France), Seoul National University Hospital, and the National Center for Mental Health (South Korea). His research interests focus on Autism Spectrum Disorder (ASD), with an emphasis on atypical sensory processing, caregiver mental health, executive function interventions for children, and social cognition.
+        </p>
+        <p lang="ko">
+          김요한은 프랑스 파리 제7대학교에서 심리학 학사 학위를, 2021년 고려대학교에서 상담심리학 석사 학위를 받았다. 현재 고려대학교에서 임상심리학 박사 과정을 수료하였으며, 분당서울대학교병원 소아청소년정신건강의학과에서 연구심리사로 재직 중이다. 임상 및 연구 경력으로는 프랑스 로베르 발랑제 병원(Hôpital Robert-Ballanger), 서울대학교병원, 국립정신건강센터에서의 근무 경험이 있다. 연구 관심사는 자폐스펙트럼장애(ASD)이며, 특히 비전형적 감각처리, 양육자 정신건강, 아동 대상 실행기능 중재, 사회인지에 중점을 두고 있다.
+        </p>
+      </div>
+    </section>
+    <section id="education">
+      <h2><span lang="ko">학력</span><span lang="en">Education</span></h2>
+      <div class="rows">
+        <div class="row">
+          <div class="when">Ph.D. <span lang="ko">수료</span><span lang="en">(ABD)</span></div>
+          <div class="what">
+            <p class="title"><span lang="ko">임상 및 상담심리 전공</span><span lang="en">Clinical &amp; Counseling Psychology</span></p>
+            <p class="sub"><span lang="ko">고려대학교 일반대학원 심리학과 · 박사 수료</span><span lang="en">Dept. of Psychology, Graduate School, Korea University · All coursework completed</span></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">M.A.</div>
+          <div class="what">
+            <p class="title"><span lang="ko">상담심리교육학과</span><span lang="en">Counseling Psychology Education</span></p>
+            <p class="sub"><span lang="ko">고려대학교 교육대학원 · 석사 졸업</span><span lang="en">Graduate School of Education, Korea University</span></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">B.Sc.</div>
+          <div class="what">
+            <p class="title"><span lang="ko">심리학과</span><span lang="en">Psychology</span></p>
+            <p class="sub"><span lang="ko">프랑스 파리 제7대학교 (Université Paris VII, France)</span><span lang="en">Université Paris VII, France</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="experience">
+      <h2><span lang="ko">주요 경력</span><span lang="en">Appointments</span></h2>
+      <div class="rows">
+        <div class="row">
+          <div class="when"><span lang="ko">현재</span><span lang="en">Present</span></div>
+          <div class="what">
+            <p class="title"><span lang="en">Research Psychologist, Child &amp; Adolescent Psychiatry Clinic</span><span lang="ko">연구심리사, 소아청소년정신건강의학과</span><span class="current">Current</span></p>
+            <p class="sub"><span lang="en">Seoul National University Bundang Hospital</span><span lang="ko">분당서울대학교병원</span></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when"><span lang="ko">이전</span><span lang="en">Previous</span></div>
+          <div class="what">
+            <p class="title"><span lang="ko">임상심리 연구원, 재활의학과</span><span lang="en">Clinical Psychology Researcher, Dept. of Rehabilitation Medicine</span></p>
+            <p class="sub"><span lang="ko">차의과학대학교 분당차병원</span><span lang="en">CHA Bundang Medical Center, CHA University</span></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when"><span lang="ko">이전</span><span lang="en">Previous</span></div>
+          <div class="what">
+            <p class="title"><span lang="ko">연구원, 소아청소년정신과</span><span lang="en">Researcher, Division of Child &amp; Adolescent Psychiatry</span></p>
+            <p class="sub"><span lang="ko">서울대학교병원</span><span lang="en">Seoul National University Hospital</span></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when"><span lang="ko">이전</span><span lang="en">Previous</span></div>
+          <div class="what">
+            <p class="title"><span lang="ko">행동치료사, 소아청소년정신과</span><span lang="en">Behavior Therapist, Child &amp; Adolescent Psychiatry</span></p>
+            <p class="sub"><span lang="ko">국립정신건강센터</span><span lang="en">National Center for Mental Health, Korea</span></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when"><span lang="ko">이전</span><span lang="en">Previous</span></div>
+          <div class="what">
+            <p class="title"><span lang="ko">연구원, 정신건강의학과</span><span lang="en">Researcher, Dept. of Psychiatry</span></p>
+            <p class="sub"><span lang="ko">국립공주병원</span><span lang="en">Gongju National Hospital</span></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">France</div>
+          <div class="what">
+            <p class="title"><span lang="ko">임상심리 수련, 소아청소년정신과</span><span lang="en">Clinical Psychology Internship, Child &amp; Adolescent Psychiatry</span></p>
+            <p class="sub"><span lang="ko">국립 로베르 발렁제 종합병원 (Hôpital Robert-Ballanger, France)</span><span lang="en">Hôpital Robert-Ballanger, France</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="publications">
+      <h2><span lang="ko">논문</span><span lang="en">Publications</span></h2>
+      <div class="pubs">
+
+        <div class="pub">
+          <div class="when"><span lang="ko">심사 중</span><span lang="en">In review</span></div>
+          <div class="what">
+            <p class="ptitle">Sound and Color Filtering on a Commercial Smart Television as a Sensory Accommodation for Children With Autism: A Pilot Randomized Crossover Study</p>
+            <p class="authors"><span class="me">Yohan Kim</span>, Jae Hyun Han, Jongseok Lim, Guiyoung Bong, Seonyeong Lee, Sora Lee, Anand, Sumit Panwar, Sevanand Singh, Ashish Chhabra, &amp; Hee Jeong Yoo</p>
+            <p class="venue">International Journal of Human-Computer Interaction</p>
+            <span class="status"><span lang="ko">심사 중</span><span lang="en">Under review</span></span>
+          </div>
+        </div>
+
+        <div class="pub">
+          <div class="when"><span lang="ko">심사 중</span><span lang="en">In review</span></div>
+          <div class="what">
+            <p class="ptitle">Korean Autism Research Cohort: Linking Family-Based Genomics with Clinical Phenotyping in Korean Autism</p>
+            <p class="authors">Soo-Whee Kim, Da-Yea Song, Hyunjin Hong, Beomsu Kim, Hyeji Lee, <span class="me">Yohan Kim</span>, Guiyoung Bong, Stephen W. Scherer, Joon-Yong An, &amp; Hee Jeong Yoo</p>
+            <p class="venue">The American Journal of Human Genetics</p>
+            <span class="status"><span lang="ko">심사 중</span><span lang="en">Under review</span></span>
+          </div>
+        </div>
+
+        <div class="pub">
+          <div class="when">2026</div>
+          <div class="what">
+            <p class="ptitle">Feasibility and Preliminary Effects of a Multidomain Digital Training Program (HODU) in Older Adults at Risk of Cognitive Decline</p>
+            <p class="authors">Eun Young Cho, You Jin Lee, Mina Son, <span class="me">Yohan Kim</span>, &amp; MinYoung Kim</p>
+            <p class="venue">Brain &amp; NeuroRehabilitation, 19(3), e22</p>
+            <a class="doi" href="https://doi.org/10.12786/bn.2026.19.e22" target="_blank" rel="noopener">doi.org/10.12786/bn.2026.19.e22</a>
+          </div>
+        </div>
+
+        <div class="pub">
+          <div class="when">2025</div>
+          <div class="what">
+            <p class="ptitle">Hopelessness and Depression in Parents of Children with Autism Spectrum Disorders: Multiple Mediation Effects of Resilience and Self-esteem</p>
+            <p class="authors"><span class="me">Yohan Kim</span>, Chaeyeon Lee, Eunhye Kim, &amp; Young-gun Ko</p>
+            <p class="venue">International Journal of Developmental Disabilities</p>
+            <a class="doi" href="https://doi.org/10.1080/20473869.2025.2554800" target="_blank" rel="noopener">doi.org/10.1080/20473869.2025.2554800</a>
+          </div>
+        </div>
+
+        <div class="pub">
+          <div class="when">2021</div>
+          <div class="what">
+            <p class="ptitle">
+              <span lang="ko">발달장애 소아청소년 부모의 무망감과 우울 간 관계에서 회복탄력성과 자아존중감의 매개효과</span>
+              <span lang="en">Mediating Effects of Resilience and Self-esteem between Hopelessness and Depression in Parents of Children and Adolescents with Developmental Disabilities</span>
+            </p>
+            <p class="authors"><span class="me"><span lang="ko">김요한</span><span lang="en">Yohan Kim</span></span></p>
+            <p class="venue"><span lang="ko">고려대학교 교육대학원 석사학위논문</span><span lang="en">M.A. thesis, Graduate School of Education, Korea University</span></p>
+            <span class="status"><span lang="ko">우수논문상 수상</span><span lang="en">Outstanding Thesis Award</span></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section id="posters">
+      <h2><span lang="ko">학회 발표 (포스터)</span><span lang="en">Conference Presentations</span></h2>
+      <div class="pubs">
+
+        <div class="pub">
+          <div class="when">2026</div>
+          <div class="what">
+            <p class="ptitle">Impact of a television equipped with targeted noise and color filters on sensory sensitivity in children with Autism Spectrum Disorder</p>
+            <p class="authors"><span class="me">Yohan Kim</span>, Jae Hyun Han, Jongseok Lim, Guiyoung Bong, Seonyeong Lee, Sora Lee, Anand, Sumit Panwar, Sevanand Singh, Ashish Chhabra, &amp; Hee Jeong Yoo</p>
+            <p class="venue">The 12th Congress of the Asian Society for Child and Adolescent Psychiatry and Allied Professions (ASCAPAP 2026)</p>
+          </div>
+        </div>
+
+        <div class="pub">
+          <div class="when">2025</div>
+          <div class="what">
+            <p class="ptitle">
+              <span lang="ko">자폐스펙트럼 장애 아동 부모의 무망감과 우울: 자아존중감과 회복탄력성의 매개효과</span>
+              <span lang="en">Hopelessness and depression in parents of children with autism spectrum disorder: mediating effects of self-esteem and resilience</span>
+            </p>
+            <p class="authors"><span class="me"><span lang="ko">김요한</span><span lang="en">Yohan Kim</span></span><span lang="ko">, 이채연, 김은혜, 고영건</span><span lang="en">, Chaeyeon Lee, Eunhye Kim, &amp; Young-gun Ko</span></p>
+            <p class="venue"><span lang="ko">2025년 한국임상심리학회 봄 학술대회</span><span lang="en">2025 Spring Conference, Korean Clinical Psychology Association</span></p>
+          </div>
+        </div>
+
+        <div class="pub">
+          <div class="when">2024</div>
+          <div class="what">
+            <p class="ptitle">
+              <span lang="ko">노인의 인지기능 향상을 위한 디지털 인지 및 운동 훈련 프로그램 효과성에 관한 예비 연구</span>
+              <span lang="en">A preliminary study on the effectiveness of a digital cognitive and physical training program for cognitive function in older adults</span>
+            </p>
+            <p class="authors"><span class="me"><span lang="ko">김요한</span><span lang="en">Yohan Kim</span></span><span lang="ko">, 이유진, 손민아, 전형민, 김민영, 조은영</span><span lang="en">, You Jin Lee, Mina Son, Hyungmin Jeon, MinYoung Kim, &amp; Eun Young Cho</span></p>
+            <p class="venue"><span lang="ko">2024년 한국임상심리학회 가을 학술대회</span><span lang="en">2024 Fall Conference, Korean Clinical Psychology Association</span></p>
+          </div>
+        </div>
+
+        <div class="pub">
+          <div class="when">2024</div>
+          <div class="what">
+            <p class="ptitle">
+              <span lang="ko">노인 대상 디지털 인지훈련 및 신체훈련이 노인의 정서에 미치는 영향</span>
+              <span lang="en">Effects of digital cognitive and physical training on emotion in older adults</span>
+            </p>
+            <p class="authors"><span lang="ko">손민아, </span><span lang="en">Mina Son, </span><span class="me"><span lang="ko">김요한</span><span lang="en">Yohan Kim</span></span><span lang="ko">, 이유진, 전형민, 김민영, 조은영</span><span lang="en">, You Jin Lee, Hyungmin Jeon, MinYoung Kim, &amp; Eun Young Cho</span></p>
+            <p class="venue"><span lang="ko">2024년 한국임상심리학회 가을 학술대회</span><span lang="en">2024 Fall Conference, Korean Clinical Psychology Association</span></p>
+          </div>
+        </div>
+
+        <div class="pub">
+          <div class="when">2018</div>
+          <div class="what">
+            <p class="ptitle">
+              <span lang="ko">조현병 환자와 정상인의 얼굴 표정인식 시선 패턴 비교</span>
+              <span lang="en">Comparison of gaze patterns during facial expression recognition in patients with schizophrenia and healthy controls</span>
+            </p>
+            <p class="authors"><span class="me"><span lang="ko">김요한</span><span lang="en">Yohan Kim</span></span><span lang="ko">, 문선현, 김태현, 노수림</span><span lang="en">, Sunhyun Moon, Taehyun Kim, &amp; Soo Rim Noh</span></p>
+            <p class="venue"><span lang="ko">2018년 한국심리학회 연차학술대회, 240p.</span><span lang="en">2018 Annual Conference, Korean Psychological Association, p. 240</span></p>
+          </div>
+        </div>
+
+        <div class="pub">
+          <div class="when">2018</div>
+          <div class="what">
+            <p class="ptitle">
+              <span lang="ko">삶의 의미와 삶의 만족도의 관계에서 탄력성과 미래시간전망의 매개효과</span>
+              <span lang="en">Mediating effects of resilience and future time perspective between meaning in life and life satisfaction</span>
+            </p>
+            <p class="authors"><span lang="ko">문선현, </span><span lang="en">Sunhyun Moon, </span><span class="me"><span lang="ko">김요한</span><span lang="en">Yohan Kim</span></span><span lang="ko">, 한경훈, 노수림</span><span lang="en">, Kyunghun Han, &amp; Soo Rim Noh</span></p>
+            <p class="venue"><span lang="ko">2018년 한국건강심리학회 춘계학술대회</span><span lang="en">2018 Spring Conference, Korean Health Psychology Association</span></p>
+          </div>
+        </div>
+
+        <div class="pub">
+          <div class="when">2018</div>
+          <div class="what">
+            <p class="ptitle">Eye Movements in Schizophrenia during Facial Emotion Recognition using Hidden Markov Models</p>
+            <p class="authors">Taehyun Kim, Soo Rim Noh, Sang-Ho Kim, &amp; <span class="me">Yohan Kim</span></p>
+            <p class="venue">40th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section id="projects">
+      <h2><span lang="ko">연구 참여</span><span lang="en">Research Projects</span></h2>
+      <div class="rows">
+        <div class="row">
+          <div class="when">2022–2024</div>
+          <div class="what">
+            <p class="title">
+              <span lang="ko">자폐스펙트럼장애 디지털 헬스 빅데이터 구축 및 인공지능 기반 선별·진단보조·예측 기술 개발</span>
+              <span lang="en">Building digital-health big data for autism spectrum disorder and developing AI-based screening, diagnostic support, and prediction technologies</span>
+            </p>
+            <p class="sub"><span lang="ko">서울대학교병원</span><span lang="en">Seoul National University Hospital</span></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">2021</div>
+          <div class="what">
+            <p class="title">
+              <span lang="ko">발달장애 소아청소년 부모의 무망감과 우울 간 관계에서 회복탄력성과 자아존중감의 매개효과 연구</span>
+              <span lang="en">Resilience and self-esteem as mediators between hopelessness and depression in parents of children with developmental disabilities</span>
+            </p>
+            <p class="sub"><span lang="ko">국립정신건강센터</span><span lang="en">National Center for Mental Health, Korea</span></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">2020–2021</div>
+          <div class="what">
+            <p class="title">
+              <span lang="ko">자폐 아동의 기능 강화를 위한 부모용 발달장애 문제행동 관찰 어플리케이션 개발 연구</span>
+              <span lang="en">Development of a parent-facing application for observing challenging behavior in developmental disabilities</span>
+            </p>
+            <p class="sub"><span lang="ko">국립정신건강센터</span><span lang="en">National Center for Mental Health, Korea</span></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">2020–2021</div>
+          <div class="what">
+            <p class="title">
+              <span lang="ko">발달장애 아동 부모의 삶의 질 향상을 위한 부모교육 프로그램 효과성 검증 연구</span>
+              <span lang="en">Effectiveness of a parent education program for improving quality of life among parents of children with developmental disabilities</span>
+            </p>
+            <p class="sub"><span lang="ko">국립정신건강센터</span><span lang="en">National Center for Mental Health, Korea</span></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">2020–2021</div>
+          <div class="what">
+            <p class="title">
+              <span lang="ko">비대면 부모교육 프로그램 적용을 위한 예비 연구</span>
+              <span lang="en">Preliminary study on implementing a remote (non-face-to-face) parent education program</span>
+            </p>
+            <p class="sub"><span lang="ko">국립정신건강센터</span><span lang="en">National Center for Mental Health, Korea</span></p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="when">2017–2019</div>
+          <div class="what">
+            <p class="title">
+              <span lang="ko">조현병 환자의 사회적 기능 및 사회성 저하 문제 해결을 위한 안구추적장치 기반 얼굴 표정인식 능력 향상 알고리듬 개발</span>
+              <span lang="en">Development of an eye-tracking-based algorithm to improve facial expression recognition and social functioning in patients with schizophrenia</span>
+            </p>
+            <p class="sub"><span lang="ko">국립공주병원</span><span lang="en">Gongju National Hospital</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="certification">
+      <h2><span lang="ko">자격</span><span lang="en">Certification</span></h2>
+      <div class="cert">
+        <span class="cname">QBA <span lang="en">· Qualified Behavior Analyst</span><span lang="ko">· 행동분석전문가</span></span>
+        <span class="cid">Certification #12729</span>
+        <p class="cdesc">
+          <span lang="ko">응용행동분석(ABA) 원리에 기반한 평가 및 행동중재 자격</span>
+          <span lang="en">Credential in assessment and behavior intervention grounded in applied behavior analysis</span>
+        </p>
+      </div>
+    </section>
+    <section id="training">
+      <h2><span lang="ko">진단·평가 훈련</span><span lang="en">Assessment &amp; Diagnostic Training</span></h2>
+      <div class="training">
+        <div class="tr">
+          <span class="tname"><span lang="ko">ADOS-2 자폐증 진단 관찰 스케줄 · Advanced Research Training</span><span lang="en">ADOS-2 · Advanced Research Training</span></span>
+          <span class="torg"><span lang="ko">분당서울대학교병원</span><span lang="en">SNU Bundang Hospital</span></span>
+        </div>
+        <div class="tr">
+          <span class="tname"><span lang="ko">ADI-R 자폐증 진단 면담 · Advanced Research Training</span><span lang="en">ADI-R · Advanced Research Training</span></span>
+          <span class="torg"><span lang="ko">분당서울대학교병원</span><span lang="en">SNU Bundang Hospital</span></span>
+        </div>
+        <div class="tr">
+          <span class="tname">ADOS-2 Toddler Module Training</span>
+          <span class="torg"><span lang="ko">고려대학교</span><span lang="en">Korea University</span></span>
+        </div>
+      </div>
+      <p class="note">
+        <span lang="ko">ADOS-2와 ADI-R 모두 연구자 간 신뢰도(research reliability)를 확립하여 임상 연구자 자격을 취득하였습니다.</span>
+        <span lang="en">Research reliability established on both ADOS-2 and ADI-R, qualifying for administration in clinical research.</span>
+      </p>
+      <div class="training">
+        <div class="tr">
+          <span class="tname"><span lang="ko">BeDevel-Play / Interview · 걸음마기 행동발달 선별</span><span lang="en">BeDevel-Play / Interview · toddler behavioral screening</span></span>
+          <span class="torg"><span lang="ko">분당서울대학교병원</span><span lang="en">SNU Bundang Hospital</span></span>
+        </div>
+        <div class="tr">
+          <span class="tname">Certified PEERS® for Preschoolers Provider</span>
+          <span class="torg">UCLA</span>
+        </div>
+        <div class="tr">
+          <span class="tname">Certified PEERS® for Adolescents Provider</span>
+          <span class="torg">UCLA</span>
+        </div>
+        <div class="tr">
+          <span class="tname"><span lang="ko">Crisis Prevention Program · 위기행동 중재</span><span lang="en">Crisis Prevention Program</span></span>
+          <span class="torg"><span lang="ko">Marcus Autism Center &amp; 국립정신건강센터</span><span lang="en">Marcus Autism Center &amp; NCMH</span></span>
+        </div>
+        <div class="tr">
+          <span class="tname"><span lang="ko">PECS Level 1 · 그림교환 의사소통 체계</span><span lang="en">PECS Level 1 · Picture Exchange Communication System</span></span>
+          <span class="torg"></span>
+        </div>
+        <div class="tr">
+          <span class="tname"><span lang="ko">VB-MAPP 언어행동 발달평가 모듈 과정</span><span lang="en">VB-MAPP · Verbal Behavior Milestones Assessment</span></span>
+          <span class="torg"></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <span><span lang="en">Yohan Kim · Ph.D. Candidate, Clinical Psychology</span><span lang="ko">김요한 · 임상심리학 박사수료</span></span>
+  <span>yohankim@korea.ac.kr</span>
+</footer>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var stored = null;
+  try { stored = localStorage.getItem('yk-lang'); } catch(e) {}
+  var lang = (stored === 'en' || stored === 'ko') ? stored : 'en';
+  function apply(l){
+    root.setAttribute('data-lang', l);
+    var btns = document.querySelectorAll('[data-setlang]');
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-setlang') === l));
+    }
+    try { localStorage.setItem('yk-lang', l); } catch(e) {}
+  }
+  apply(lang);
+  var all = document.querySelectorAll('[data-setlang]');
+  for (var i = 0; i < all.length; i++){
+    all[i].addEventListener('click', (function(b){
+      return function(){ apply(b.getAttribute('data-setlang')); };
+    })(all[i]));
+  }
+})();
+</script>
+</body>
+</html>
